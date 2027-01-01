@@ -7,7 +7,7 @@
   const TYPE_META = {
     FIX: {
       label: "FIX — اكتشف وصحح الأخطاء",
-      instruction: "اكتشف الأخطاء في الكود التالي وصححها (رقم السطر، نوع الخطأ، والسطر بعد التصحيح):"
+      instruction: "اكتشف الأخطاء وصححها (رقم السطر، نوع الخطأ، والسطر بعد التصحيح) للوصول للناتج المتوقع:"
     },
     COMPLETE: {
       label: "COMPLETE — أكمل الكود",
@@ -15,11 +15,11 @@
     },
     CHANGE: {
       label: "CHANGE — عدّل سطراً واحداً",
-      instruction: "عدّل سطراً واحداً فقط في الكود التالي للحصول على الناتج المطلوب:"
+      instruction: "عدّل سطراً واحداً فقط في الكود للحصول على الناتج المطلوب بدلاً من الناتج الحالي:"
     },
     ORDER: {
       label: "ORDER — رتّب الأسطر",
-      instruction: "رتّب حروف الأسطر التالية بالترتيب الصحيح بحيث يعمل البرنامج بشكل سليم (الإزاحة صحيحة كما هي):"
+      instruction: "رتّب حروف الأسطر التالية بالترتيب الصحيح بحيث يطبع البرنامج الناتج المطلوب (الإزاحة صحيحة كما هي):"
     },
     MCQ: {
       label: "MCQ — اختيار من متعدد",
@@ -274,7 +274,34 @@
       bodyHtml += renderCodeBlock(q.code, showNums);
     }
 
-    // MCQ Options (Expected output is hidden until answer is revealed)
+    // Expected / Current outputs (Part 1)
+    if (q.part === 1) {
+      if (q.type === "CHANGE") {
+        bodyHtml += `
+          <div class="outputs-grid">
+            <div class="output-panel current">
+              <div class="output-title">Current output (الناتج الحالي)</div>
+              <pre class="output-pre">${escapeHtml(q.current)}</pre>
+            </div>
+            <div class="output-panel">
+              <div class="output-title">Required output (الناتج المطلوب)</div>
+              <pre class="output-pre">${escapeHtml(q.expected)}</pre>
+            </div>
+          </div>
+        `;
+      } else {
+        bodyHtml += `
+          <div class="outputs-grid">
+            <div class="output-panel">
+              <div class="output-title">Expected output (الناتج المتوقع)</div>
+              <pre class="output-pre">${escapeHtml(q.expected)}</pre>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // MCQ Options
     if (q.type === "MCQ") {
       const chosen = ui.selectedMcq[q.id];
       const optsHtml = ["A", "B", "C", "D"]
@@ -373,32 +400,6 @@
       inner += `<div class="answer-main">${escapeHtml(q.answer.summary)}</div>`;
       inner += `<p class="explanation-ar"><strong>الشرح:</strong> ${escapeHtml(q.answer.explanation_ar)}</p>`;
       inner += `<p class="explanation-en">${escapeHtml(q.answer.explanation_en)}</p>`;
-    }
-
-    if (q.part === 1) {
-      if (q.type === "CHANGE") {
-        inner += `
-          <div class="outputs-grid">
-            <div class="output-panel current">
-              <div class="output-title">Current output (الناتج قبل التعديل)</div>
-              <pre class="output-pre">${escapeHtml(q.current)}</pre>
-            </div>
-            <div class="output-panel">
-              <div class="output-title">Required output (الناتج بعد التعديل)</div>
-              <pre class="output-pre">${escapeHtml(q.expected)}</pre>
-            </div>
-          </div>
-        `;
-      } else if (q.expected) {
-        inner += `
-          <div class="outputs-grid">
-            <div class="output-panel">
-              <div class="output-title">Output (ناتج الكود الصحيح)</div>
-              <pre class="output-pre">${escapeHtml(q.expected)}</pre>
-            </div>
-          </div>
-        `;
-      }
     }
 
     return `
