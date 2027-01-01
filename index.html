@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بنك أسئلة بايثون — 330 سؤالاً | Python Question Bank</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">Py</div>
+        <div class="brand-text">
+          <h1>بنك أسئلة بايثون التفاعلي</h1>
+          <p class="subtitle">330 سؤالاً — تصميم Abdulrahman Mohamed</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="progress-pill" title="نسبة الأسئلة التي راجعتها وفهمتها">
+          <span class="progress-label">تقدمك:</span>
+          <strong id="progressCount">0 / 330</strong>
+          <div class="progress-bar-mini">
+            <div id="progressBarFill" class="progress-bar-fill"></div>
+          </div>
+        </div>
+
+        <button id="viewModeBtn" class="btn btn-ghost" title="التبديل بين عرض سؤال واحد وعرض القائمة">
+          <span id="viewModeIcon">📋</span>
+          <span id="viewModeText">عرض القائمة</span>
+        </button>
+
+        <button id="gridModalBtn" class="btn btn-ghost" title="خريطة أرقام الأسئلة">
+          <span>🔢</span>
+          <span>خريطة الأسئلة</span>
+        </button>
+
+        <button id="themeToggleBtn" class="btn btn-icon" title="تبديل الوضع الليلي / النهاري" aria-label="تبديل المظهر">
+          🌙
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="main-layout">
+      <!-- Sidebar Filters -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <h2>التصفية والتقسيم</h2>
+          <div class="sidebar-header-actions">
+            <button id="resetFiltersBtn" class="btn-link">إعادة ضبط</button>
+            <button id="closeSidebarBtn" class="btn btn-icon mobile-only" aria-label="إغلاق التصفية">✕</button>
+          </div>
+        </div>
+
+        <!-- Search -->
+        <div class="filter-group">
+          <label for="searchInput" class="filter-label">بحث برقم السؤال أو كلمة</label>
+          <div class="search-wrap">
+            <input type="text" id="searchInput" placeholder="مثال: Q45 أو range أو append..." />
+            <button id="clearSearchBtn" class="clear-search hidden" title="مسح البحث">✕</button>
+          </div>
+        </div>
+
+        <!-- Part Filter -->
+        <div class="filter-group">
+          <span class="filter-label">الجزء (Part)</span>
+          <div class="chip-grid" id="partFilters">
+            <button class="chip active" data-part="all">الكل <span class="badge">330</span></button>
+            <button class="chip" data-part="1">الأكواد (Part 1) <span class="badge">162</span></button>
+            <button class="chip" data-part="2">اختيارات (Part 2) <span class="badge">168</span></button>
+          </div>
+        </div>
+
+        <!-- Type Filter -->
+        <div class="filter-group">
+          <span class="filter-label">نوع السؤال</span>
+          <div class="chip-list" id="typeFilters">
+            <button class="chip active" data-type="all">كل الأنواع <span class="badge">330</span></button>
+            <button class="chip" data-type="FIX"><span class="dot dot-fix"></span> [FIX] اكتشف وصحح الأخطاء <span class="badge">65</span></button>
+            <button class="chip" data-type="COMPLETE"><span class="dot dot-complete"></span> [COMPLETE] أكمل الكود <span class="badge">44</span></button>
+            <button class="chip" data-type="CHANGE"><span class="dot dot-change"></span> [CHANGE] عدّل سطراً واحداً <span class="badge">37</span></button>
+            <button class="chip" data-type="ORDER"><span class="dot dot-order"></span> [ORDER] رتّب الأسطر <span class="badge">16</span></button>
+            <button class="chip" data-type="MCQ"><span class="dot dot-mcq"></span> [MCQ] اختيار من متعدد <span class="badge">168</span></button>
+          </div>
+        </div>
+
+        <!-- Topic Filter -->
+        <div class="filter-group">
+          <span class="filter-label">الموضوع (Topic)</span>
+          <div class="chip-list" id="topicFilters">
+            <button class="chip active" data-topic="all">كل الموضوعات <span class="badge">330</span></button>
+            <button class="chip" data-topic="intro_prog">1. مقدمة في البرمجة (L1) <span class="badge">18</span></button>
+            <button class="chip" data-topic="print_strings">2. دالة print() والنصوص <span class="badge">38</span></button>
+            <button class="chip" data-topic="variables_types">3. المتغيرات والأنواع والتحويل <span class="badge">40</span></button>
+            <button class="chip" data-topic="operators">4. العوامل والتعبيرات الحسابية <span class="badge">36</span></button>
+            <button class="chip" data-topic="conditionals">5. اتخاذ القرار if / elif / else <span class="badge">42</span></button>
+            <button class="chip" data-topic="while_loops">6. حلقة while <span class="badge">38</span></button>
+            <button class="chip" data-topic="for_loops">7. حلقة for ودالة range() <span class="badge">42</span></button>
+            <button class="chip" data-topic="lists_basics">8. القوائم: الفهرسة والدوال <span class="badge">40</span></button>
+            <button class="chip" data-topic="processing_lists">9. معالجة القوائم (L10) <span class="badge">36</span></button>
+          </div>
+        </div>
+
+        <!-- Status Filter -->
+        <div class="filter-group">
+          <span class="filter-label">حالة المراجعة</span>
+          <div class="chip-grid" id="statusFilters">
+            <button class="chip active" data-status="all">الكل</button>
+            <button class="chip" data-status="unsolved">لم تُحل</button>
+            <button class="chip" data-status="solved">فهمتها ✓</button>
+            <button class="chip" data-status="flagged">للمراجعة ⚑</button>
+          </div>
+        </div>
+
+        <!-- Study Tools -->
+        <div class="filter-group sidebar-actions">
+          <button id="shuffleBtn" class="btn btn-outline full-width">🔀 ترتيب عشوائي للأسئلة</button>
+          <button id="clearProgressBtn" class="btn btn-danger-ghost full-width">🗑️ مسح سجل التقدم</button>
+        </div>
+      </aside>
+
+      <!-- Workspace / Question Stage -->
+      <main class="content">
+        <!-- Mobile filter toggle + active filter summary -->
+        <div class="stage-toolbar">
+          <div class="stage-toolbar-left">
+            <button id="mobileFilterBtn" class="btn btn-ghost mobile-only">⚙️ التصفية والأقسام</button>
+            <span id="filterSummary" class="filter-summary">عرض 330 سؤالاً</span>
+          </div>
+          <div class="stage-toolbar-right">
+            <span class="shortcut-hint" id="shortcutHint">💡 اختصارات: <kbd>Space</kbd> إظهار/إخفاء الحل · <kbd>←</kbd> <kbd>→</kbd> تنقل</span>
+          </div>
+        </div>
+
+        <!-- Focus Mode (Single Question) -->
+        <section id="focusStage" class="focus-stage">
+          <div id="focusCardContainer"></div>
+
+          <div class="focus-nav" id="focusNav">
+            <button id="prevBtn" class="btn btn-secondary">→ السابق</button>
+            <div class="focus-counter">
+              <span id="focusCounterText">سؤال 1 من 330</span>
+            </div>
+            <button id="nextBtn" class="btn btn-primary">التالي ←</button>
+          </div>
+        </section>
+
+        <!-- List Mode -->
+        <section id="listStage" class="list-stage hidden"></section>
+
+        <!-- Empty State -->
+        <section id="emptyState" class="empty-state hidden">
+          <div class="empty-icon">🔍</div>
+          <h3>لا توجد أسئلة مطابقة لهذا التصفية</h3>
+          <p>جرّب تغيير نوع السؤال أو الموضوع أو مسح مربع البحث.</p>
+          <button id="emptyResetBtn" class="btn btn-primary">عرض كل الأسئلة (330)</button>
+        </section>
+      </main>
+    </div>
+
+    <footer class="app-footer">
+      تصميم <strong>Abdulrahman Mohamed</strong> · بنك أسئلة بايثون التفاعلي (330 سؤالاً)
+    </footer>
+  </div>
+
+  <!-- Question Navigator Modal -->
+  <div id="gridModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="gridModalTitle">
+    <div class="modal-backdrop" id="gridModalBackdrop"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="gridModalTitle">خريطة الأسئلة الحالية (<span id="gridTotalCount">0</span>)</h3>
+        <button id="closeGridModalBtn" class="btn btn-icon" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="grid-legend">
+        <span><i class="legend-box current"></i> الحالي</span>
+        <span><i class="legend-box solved"></i> فهمتها ✓</span>
+        <span><i class="legend-box flagged"></i> للمراجعة ⚑</span>
+        <span><i class="legend-box"></i> لم تُراجع</span>
+      </div>
+      <div id="questionGrid" class="question-grid"></div>
+    </div>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
